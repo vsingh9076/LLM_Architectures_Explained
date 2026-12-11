@@ -16,7 +16,7 @@ pip install -r requirements.txt
 jupyter notebook rnn_lstm_gru.ipynb
 ```
 
-The LSTM example reads `data/google.csv`. The article uses a Google (GOOGL) price file from Kaggle, which needs a Kaggle account; the notebook instead downloads the same daily prices for 2010–2020 from Yahoo Finance with `yfinance` (or uses your Kaggle file if you put it in `data/google.csv`). The Keras examples in section 5 run on Keras 3 with the PyTorch backend, so TensorFlow is not needed. The whole notebook took about 15 minutes on an Apple M4 Pro CPU.
+The LSTM example reads `data/google.csv`. The article's code reads a Google (GOOGL) price file from Kaggle, which needs a Kaggle account; the notebook instead downloads the same daily prices for 2010–2020 from Yahoo Finance with `yfinance`, as the run shown in the article did (or uses your Kaggle file if you put it in `data/google.csv`). The Keras examples in section 5 run on Keras 3 with the PyTorch backend, so TensorFlow is not needed. The whole notebook took about 15 minutes on an Apple M4 Pro CPU.
 
 ## Results compared with the article
 
@@ -45,8 +45,8 @@ The LSTM example reads `data/google.csv`. The article uses a Google (GOOGL) pric
 | 11.5 Model Training (1) | Runs (defines code, prints nothing) |
 | 11.5 Model Training (2) | Runs (defines code, prints nothing) |
 | 11.5 Model Training (3) | Runs (defines code, prints nothing) |
-| 11.5 Model Training (4) | Runs to early stopping at epoch 86 (validation loss 0.00019); the numbers differ from the article (see below) |
-| 11.5 Model Training (5) | Runs; draws the training and validation loss plot |
+| 11.5 Model Training (4) | Same output as the article: early stopping at epoch 86, validation loss 0.00019 (see below) |
+| 11.5 Model Training (5) | Runs; draws the training and validation loss chart shown in the article |
 | 14. Implementation of a Simple GRU | Runs (defines code, prints nothing) |
 
-**About the LSTM numbers.** The article's training log (epoch 1: loss 0.257, early stopping after epoch 141) comes from the original version of this example, before the three backward-pass lines that the article now marks as corrected, and from the Kaggle file. With the corrected code and Yahoo Finance prices, this run starts at a loss of 0.0004 and stops early at epoch 86, with a validation loss of 0.00019.
+**About the LSTM numbers.** The training log and the loss chart in the article come from this notebook's run, with the corrected backward pass and Yahoo Finance prices: the loss starts at 0.0004 and training stops early at epoch 86, with a validation loss of 0.00019. The article shows every 10th epoch; the notebook shows them all.
