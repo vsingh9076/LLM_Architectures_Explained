@@ -2,7 +2,7 @@
 
 Code for **[LLM Architectures Explained: Coding a Transformer (Part 7)](https://medium.com/@vipra_singh/llm-architectures-explained-coding-a-transformer-part-7-ca459ceceb61)**.
 
-`transformer_from_scratch.ipynb` holds every code example from the article, in the article's order, with the output of a full run saved in the notebook, so you can read code and results together on GitHub. Cells marked *Added for this repository* are not in the article; they download data or set things up so the notebook runs on a fresh machine. One line of the article's code is changed so it runs with current libraries; the change is marked in the notebook.
+`transformer_from_scratch.ipynb` holds every code example from the article, in the article's order, with the output of a full run saved in the notebook, so you can read code and results together on GitHub. Cells marked *Added for this repository* are not in the article; they download data or set things up so the notebook runs on a fresh machine.
 
 ## Setup
 
@@ -38,7 +38,7 @@ The notebook downloads the OPUS Books English–Italian dataset (32,332 sentence
 | 3.9 Building the Transformer (2) | Runs (defines code, prints nothing) |
 | 3.9.1 Tokenizer | Runs (defines code, prints nothing) |
 | 3.9.2 Loading Dataset (1) | Runs (defines code, prints nothing) |
-| 3.9.2 Loading Dataset (2) | Runs after one change: the dataset name `'opus_books'` becomes `'Helsinki-NLP/opus_books'` (see below) |
+| 3.9.2 Loading Dataset (2) | Runs (defines code, prints nothing) |
 | 3.9.2 Loading Dataset (3) | Runs (defines code, prints nothing) |
 | 3.9.2 Loading Dataset (4) | Runs (defines code, prints nothing) |
 | 3.9.3 Validation Loop (1) | Runs (defines code, prints nothing) |
@@ -47,7 +47,7 @@ The notebook downloads the OPUS Books English–Italian dataset (32,332 sentence
 | 3.9.4 Training Loop (2) | Runs (defines code, prints nothing) |
 | 3.9.4 Training Loop (3) | Runs (defines code, prints nothing) |
 
-**The dataset name.** Current versions of the Hugging Face `datasets` library (tested with 5.2.0) reject `load_dataset('opus_books', ...)` with *Invalid HF URI* and need the full name `'Helsinki-NLP/opus_books'`. This is the only change to the article's code.
+**The dataset name.** The article loads the dataset by its full Hugging Face name, `'Helsinki-NLP/opus_books'`. Earlier versions of the article used the short name `'opus_books'`, which current versions of the `datasets` library (tested with 5.2.0) reject with *Invalid HF URI*.
 
 **Training.** The article's full run (20 epochs, about 15 minutes per epoch on Eduardo Muñoz Torres's GPU) would take many hours on a laptop CPU, so the notebook shows that cell and the article's output from Torres's run, and then does a quick run of the same `train_model()`: one epoch stopped after 300 batches. It took about 77 minutes on an Apple M4 Pro CPU while other programs were also using it. After so little training the model only repeats frequent tokens (*— — — non non non …*); the full run is what produces the article's translations.
 
