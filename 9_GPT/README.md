@@ -4,13 +4,13 @@ Everything needed to run the examples in the article and to reproduce its number
 
 ## Setup
 
-Python 3.11 or newer (tested with Python 3.12.10 on macOS, Apple M4 Pro).
+Python 3.11 or newer (tested with Python 3.12.10 on macOS, Apple M4 Pro). Re-run on 13 December 2026 with transformers 5.27.1: `mini_gpt.py` and `gpt2_demo.py` printed exactly the same output as with 5.24.0, and `decoding_check.py` agreed with the stored probabilities to within 0.0001.
 
 ```bash
 python3 -m venv gpt-env
 source gpt-env/bin/activate            # Windows Command Prompt: gpt-env\Scripts\activate.bat
                                        # Windows PowerShell:     .\gpt-env\Scripts\Activate.ps1
-pip install -r requirements.txt        # torch==2.15.0, transformers==5.24.0
+pip install -r requirements.txt        # torch==2.15.0, transformers==5.27.1
 ```
 
 For an NVIDIA GPU, install PyTorch with the command for your CUDA version from https://pytorch.org/get-started/locally/ first.
@@ -33,6 +33,7 @@ The first run downloads Tiny Shakespeare (about 1 MB) and GPT-2's weights (about
 | `audit.py` | Checks the mini GPT's model code: parameter count (818,048), tied input/output weights, no information leaking from later tokens, the `F.scaled_dot_product_attention` version from DIY exercise 2 matching the explicit mask (`torch.allclose`), and the edge cases of `generate()`. See `outputs/audit.log`. |
 | `vis_data.py` | Runs GPT-2 (eager attention, eval mode, no gradients) on "The cat sat on the mat" and writes `vis_data.json`: token IDs, embedding values, next-token probabilities at full precision, and the attention weights used in the article's GIFs. Layers and heads are counted from 0 in the file and from 1 in the article (layer index 11, head 8 = "layer 12, head 9"). |
 | `decoding_check.py` | Recomputes every probability in `data/gif_data.json` (the decoding GIF) with GPT-2 and checks it against the stored, rounded values. |
+| `cost_and_kvcache.py` | The cost formulas: GPT-2's parameter count against 12·L·d² + V·d + P·d (124.3M vs 124.4M), how one attention head's time and n × n score matrix grow with sequence length n, the KV-cache size of GPT-2 (36 MiB at 1,024 tokens) and gpt-oss-120b (4.5 GiB at 131,072 tokens, 72 GiB without GQA and its sliding-window layers), and 200 tokens of greedy decoding with and without the KV cache (same tokens, 3.7× slower without). See `outputs/cost_and_kvcache.log`; timings depend on the machine. |
 
 `data/` holds the JSON files the figures were drawn from.
 
