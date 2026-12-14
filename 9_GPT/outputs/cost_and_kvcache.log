@@ -1,0 +1,18 @@
+1. Parameter count of GPT-2 small
+   12*L*d^2 + V*d + P*d = 124.3M   actual = 124.4M   (99.9% of actual; biases and LayerNorms make up the rest)
+
+2. One attention head (d_head = 64): time and size of the n x n score matrix
+   n      scores (MB)   time (ms)
+   512           1.0         0.7
+   1024          4.2         2.9   (x4.2 time for x2 length)
+   2048         16.8        16.4   (x5.8 time for x2 length)
+   4096         67.1        70.5   (x4.3 time for x2 length)
+
+3. KV-cache memory for one sequence (bf16, 2 bytes per number)
+   GPT-2 small, 1,024 tokens:                             36.0 MiB
+   gpt-oss-120b, 131,072 tokens (GQA + sliding window):     4.50 GiB
+   same model if every layer were full MHA (64 KV heads):     72.0 GiB  (16x more)
+
+4. GPT-2 small, greedy decoding of 200 new tokens
+   with KV cache: 9.53 s   without: 35.09 s   (3.7x slower without)
+   identical tokens: True
